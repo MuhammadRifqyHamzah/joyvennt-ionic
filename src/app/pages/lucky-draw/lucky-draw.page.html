@@ -1,0 +1,65 @@
+<ion-content class="lucky-draw-page">
+
+  <!-- HEADER GRADIENT SECTION -->
+  <div class="lucky-draw-header">
+    <div class="header-glow-1"></div>
+    <div class="header-glow-2"></div>
+
+    <div class="header-top">
+      <button class="back-btn ion-activatable ripple-parent" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <ion-ripple-effect></ion-ripple-effect>
+      </button>
+      <div class="header-title-area">
+        <h1>🏆 Lucky Draw</h1>
+        <p>Riwayat kemenangan Lucky Draw Anda.</p>
+      </div>
+      <div class="header-icon-badge ion-activatable ripple-parent">
+        <ion-icon name="trophy-outline"></ion-icon>
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER -->
+  <div class="lucky-draw-container">
+
+    <!-- LOADING STATE -->
+    <div class="loading-container animate-fade-in" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Memuat kemenangan Anda...</p>
+    </div>
+
+    <!-- LUCKY DRAW LIST -->
+    <div class="lucky-draw-list" *ngIf="!isLoading && wins.length > 0">
+      
+      <div class="lucky-draw-card animate-fade-in" *ngFor="let win of wins">
+        <div class="card-content-area">
+          <h2 class="prize-title">🎁 {{ win.prize_name }}</h2>
+          <p class="event-label">Event</p>
+          <p class="event-value">{{ win.event_name }}</p>
+          <div class="won-date-row">
+            <span class="won-label">Won</span>
+            <span class="won-value">{{ formatWonDate(win.won_at) }}</span>
+          </div>
+        </div>
+        
+        <div class="trophy-badge">
+          <ion-icon name="trophy-outline"></ion-icon>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state animate-fade-in" *ngIf="!isLoading && wins.length === 0">
+      <div class="empty-icon-wrapper">
+        <ion-icon name="trophy-outline"></ion-icon>
+      </div>
+      <h2>Belum Ada Kemenangan</h2>
+      <p>Ikuti event JoyVent dan menangkan hadiah menarik.</p>
+    </div>
+
+  </div>
+
+</ion-content>

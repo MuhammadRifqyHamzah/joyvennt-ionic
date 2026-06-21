@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">JoyVent</string>
+    <string name="title_activity_main">JoyVent</string>
+    <string name="package_name">com.joyvent.app</string>
+    <string name="custom_url_scheme">com.googleusercontent.apps.1046359789271-uv3c0lmtp77tq29st4bng4kovt1b4urf</string>
+</resources>
